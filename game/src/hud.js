@@ -79,6 +79,15 @@ export function drawHud(ctx, state) {
       : `${field.name} AHEAD ${dz} M — LINE UP ${field.x0 + field.x1 > 0 ? 'RIGHT' : 'LEFT'}`,
     VIEW.width / 2, 680);
   }
+  drawMinimap(ctx, state);
+  // Compass tape across the top centre.
+  ctx.fillStyle = 'rgba(10,38,36,0.78)';
+  ctx.beginPath(); ctx.roundRect(VIEW.width / 2 - 190, 18, 380, 40, 12); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 19px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  const hdg = Math.round(((plane.heading % 360) + 360) % 360);
+  ctx.fillText(`◂  ${String((hdg + 330) % 360).padStart(3, '0')}    ${String(hdg).padStart(3, '0')}°    ${String((hdg + 30) % 360).padStart(3, '0')}  ▸`, VIEW.width / 2, 45);
   if (state.message) {
     ctx.fillStyle = 'rgba(179,38,30,0.92)';
     ctx.beginPath(); ctx.roundRect(VIEW.width / 2 - 300, 186, 600, 54, 14); ctx.fill();
@@ -87,6 +96,42 @@ export function drawHud(ctx, state) {
     ctx.textAlign = 'center';
     ctx.fillText(state.message, VIEW.width / 2, 221);
   }
+}
+
+// Valley chart: fields, refill strip, wires and the duster, top-down.
+function drawMinimap(ctx, state) {
+  const { plane, world } = state;
+  const x = 22; const y = 436; const w = 170; const h = 204;
+  panel(ctx, x, y, w, h);
+  ctx.fillStyle = '#ffd34d';
+  ctx.font = '800 13px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('VALLEY CHART', x + 12, y + 22);
+  const mapX = (wx) => x + 14 + ((wx + 120) / 240) * (w - 28);
+  const mapY = (wz) => y + h - 16 - (wz / 2600) * (h - 48);
+  ctx.strokeStyle = 'rgba(168,216,200,0.8)';
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(mapX(0), mapY(0)); ctx.lineTo(mapX(0), mapY(2600)); ctx.stroke();
+  for (const f of world.fields) {
+    ctx.fillStyle = f.done ? '#2e7d4f' : 'rgba(255,183,3,0.85)';
+    ctx.fillRect(mapX(f.x0), mapY(f.z1), mapX(f.x1) - mapX(f.x0), mapY(f.z0) - mapY(f.z1));
+  }
+  ctx.fillStyle = '#e6d7ae';
+  ctx.fillRect(mapX(world.strip.x0), mapY(world.strip.z1), mapX(world.strip.x1) - mapX(world.strip.x0), 5);
+  ctx.strokeStyle = '#ff7a6b';
+  ctx.lineWidth = 1.6;
+  for (const wire of world.wires) {
+    ctx.beginPath(); ctx.moveTo(mapX(-110), mapY(wire.z)); ctx.lineTo(mapX(110), mapY(wire.z)); ctx.stroke();
+  }
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(mapX(plane.x), mapY(plane.z) - 8);
+  ctx.lineTo(mapX(plane.x) - 6, mapY(plane.z) + 6);
+  ctx.lineTo(mapX(plane.x) + 6, mapY(plane.z) + 6);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#cfe8dd';
+  ctx.font = '700 12px system-ui, sans-serif';
+  ctx.fillText(`HULL ${Math.round(plane.hull)}% · SCORE ${Math.round(state.score)}`, x + 12, y + h - 8);
 }
 
 export function drawBanner(ctx, title, lines, accent = PALETTE.target) {
