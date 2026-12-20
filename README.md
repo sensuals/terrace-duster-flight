@@ -1,8 +1,8 @@
 # Terrace Duster
 
-[![make.fun](https://img.shields.io/badge/make.fun-best--flight--game-blue)](https://make.fun/bounty/best-flight-game-20261220-1200)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![play offline](https://img.shields.io/badge/play-offline%20in%20browser-orange)](game/index.html)
+[![make.fun · best-flight-game-20261220-1200](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261220-1200/sensuals/terrace-duster-flight/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261220-1200/sensuals/terrace-duster-flight/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
 
 A crop-duster flight game over flooded rice terraces. Spray every marked
 field to at least 85% coverage before the tank and fuel run dry. Wind pushes
