@@ -7,7 +7,7 @@ export function applyShot(state, name) {
   state.message = '';
   if (name === 'cover') {
     Object.assign(plane, { x: 46, z: 470, alt: 27, speed: 88, bank: -0.18, pitch: 0.05, heading: 83, tank: 72, fuel: 84, spraying: true });
-    world.fields[0].coverage = 57;
+    world.fields[0].coverage = 57; state.score = 1240;
     seedMist(state);
   } else if (name === 'wires') {
     Object.assign(plane, { x: -34, z: 640, alt: 44, speed: 104, bank: 0.3, pitch: 0.34, heading: 101, tank: 48, fuel: 66, spraying: false });
@@ -31,8 +31,8 @@ export function applyShot(state, name) {
 
 function seedMist(state) {
   state.particles = [];
-  for (let i = 0; i < 90; i += 1) {
-    const t = i / 90;
+  for (let i = 0; i < 150; i += 1) {
+    const t = i / 150;
     state.particles.push({
       x: -250 + (i % 18) * 29 + Math.sin(i * 2.7) * 9,
       y: 54 + t * 104 + Math.cos(i * 1.9) * 6,

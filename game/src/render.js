@@ -82,6 +82,18 @@ function drawTerraces(ctx, plane, world) {
         ], shade);
       }
     }
+    // Village houses with tin roofs along both banks.
+    if (band % 3 === 0) {
+      for (const hx of [-88, 84]) {
+        const hb = project(plane, hx + ((band * 37) % 17) - 8, z0 + 18, 3);
+        if (hb && hb.dz > 0 && hb.dz < 760) {
+          const hw = Math.max(4, 26 * hb.scale); const hh = Math.max(3, 15 * hb.scale);
+          ctx.fillStyle = '#f2e3c2'; ctx.fillRect(hb.x - hw / 2, hb.y - hh, hw, hh);
+          ctx.fillStyle = '#b3543e';
+          ctx.beginPath(); ctx.moveTo(hb.x - hw * 0.62, hb.y - hh); ctx.lineTo(hb.x, hb.y - hh * 1.75); ctx.lineTo(hb.x + hw * 0.62, hb.y - hh); ctx.closePath(); ctx.fill();
+        }
+      }
+    }
     // Pale bund lines across the steps.
     const a = project(plane, -126, z0, 6); const b = project(plane, 126, z0, 6);
     if (a && b) {
@@ -200,7 +212,7 @@ export function drawPlane(ctx, plane, particles) {
   if (plane.spraying) {
     ctx.fillStyle = PALETTE.spray;
     for (const p of particles) {
-      ctx.globalAlpha = Math.max(0, 0.24 - p.age * 0.24);
+      ctx.globalAlpha = Math.max(0, 0.46 - p.age * 0.42);
       ctx.beginPath();
       ctx.ellipse(p.x, p.y, p.r, p.r * 0.45, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -237,6 +249,8 @@ export function drawPlane(ctx, plane, particles) {
   ctx.lineTo(272, 2); ctx.quadraticCurveTo(308, 4, 302, 26);
   ctx.quadraticCurveTo(150, 40, 0, 38); ctx.quadraticCurveTo(-150, 40, -302, 26);
   ctx.fill();
+  ctx.fillStyle = 'rgba(20,102,107,0.85)';
+  ctx.fillRect(-238, 8, 26, 26); ctx.fillRect(212, 8, 26, 26);
   ctx.fillStyle = '#d93025'; ctx.beginPath(); ctx.arc(-296, 16, 7, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#1e9e57'; ctx.beginPath(); ctx.arc(296, 16, 7, 0, Math.PI * 2); ctx.fill();
   // Spray boom and nozzles under the trailing edge.
