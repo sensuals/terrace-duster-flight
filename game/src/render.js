@@ -87,7 +87,7 @@ function drawTerraces(ctx, plane, world) {
       for (const hx of [-88, 84]) {
         const hb = project(plane, hx + ((band * 37) % 17) - 8, z0 + 18, 3);
         if (hb && hb.dz > 0 && hb.dz < 760) {
-          const hw = Math.max(4, 26 * hb.scale); const hh = Math.max(3, 15 * hb.scale);
+          const hw = Math.min(46, Math.max(4, 22 * hb.scale)); const hh = Math.min(26, Math.max(3, 13 * hb.scale));
           ctx.fillStyle = '#f2e3c2'; ctx.fillRect(hb.x - hw / 2, hb.y - hh, hw, hh);
           ctx.fillStyle = '#b3543e';
           ctx.beginPath(); ctx.moveTo(hb.x - hw * 0.62, hb.y - hh); ctx.lineTo(hb.x, hb.y - hh * 1.75); ctx.lineTo(hb.x + hw * 0.62, hb.y - hh); ctx.closePath(); ctx.fill();
